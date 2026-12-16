@@ -1,10 +1,13 @@
+# This script calculates portfolio metrics (return, volatility, Sharpe ratio) based on expected returns and covariance matrix of asset returns.
+# It loads the estimates from CSV files and provides a function which receives some weights (w) and returns the metrics for a given set of weights. 
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 
-RISK_FREE = 0.01  # approx. average US T-bill yield, 2015-2022
-directory = Path("data")
+RISK_FREE = 0.01  # Approx. average US T-bill yield, 2015-2022
+directory = Path(__file__).parent / "data" # Charge the directory where the CSV files are stored
 
 
 # Load the estimates from stats.py
@@ -33,7 +36,8 @@ if __name__ == "__main__":
     mu, cov = load_estimates()
     n = len(mu)
 
-    # If portfolio_metrics has a bug, Monte Carlo may produce credible but wrong results, so we first test it on portfolios whose values we can check.
+    # If portfolio_metrics has a bug, Monte Carlo may produce credible but wrong results, so we first test it on portfolios 
+    # whose values we can check.
 
     # Test 1: equal weights
     equal = np.ones(n) / n # np.ones() creates an n-dimensional array of ones, divided by n to get equal weights

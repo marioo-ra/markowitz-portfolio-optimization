@@ -1,4 +1,4 @@
-# This script implements a Monte-Carlo simulation with 100 000 random portfolios, calculate their metrics (rentability and risk) without loops. 
+# This script implements a Monte-Carlo simulation with 100 000 random portfolios, calculates their metrics (rentability and risk) without loops. 
 # Finally it saves the results in a CSV file and prints the best portfolios (maximum Sharpe ratio and minimum volatility).
 
 import numpy as np
@@ -21,19 +21,19 @@ weights = rng.dirichlet(np.ones(len(mu)), size = N_PORTFOLIOS)
 
 # Vectorized metrics calculation for all portfolios (no loops), using matrix operations to calculate the metrics for all portfolios at once
 # 1. returns is a N_PORTFOLIOS vector of expected returns for each portfolio
-# 2. vars is a N_PORTFOLIOS vector of variances for each portfolio, using Einstein summation (i = N_PORTFOLIOS, j = len(mu), k = len(mu))
+# 2. variances is a N_PORTFOLIOS vector of variances for each portfolio, using Einstein summation (i = N_PORTFOLIOS, j = len(mu), k = len(mu))
 #   weights use i,j letters, cov.values use j,k letters and weights use i,k letters. The result is a vector of length i
-#   For each portfolio (i), it calculates its variance using the covariance matrix (j,k) and the weights (j,k)
+#   For each portfolio (i), it combines the covariance matrix (j,k) with its weights j and k
 # 3. vols is a N_PORTFOLIOS vector of volatilities for each portfolio, calculated as the square root of the variances
 # 4. sharpes is a N_PORTFOLIOS vector of Sharpe ratios for each portfolio
 returns = weights @ mu.values 
-vars = np.einsum("ij,jk,ik->i", weights, cov.values, weights)
-vols = np.sqrt(vars)  
+variances = np.einsum("ij,jk,ik->i", weights, cov.values, weights)
+vols = np.sqrt(variances)  
 sharpes = (returns - RISK_FREE) / vols 
 
 
-# Check point: Takes the first portfolio and verifies that the metrics calculated by portfolio_metrics are the same as those calculated by the 
-#   vectorized operations above. If they are not, it raises an assertion error.
+# Check point: Takes the first portfolio and verifies that the metrics calculated by portfolio_metrics are the same as those calculated by 
+#   the vectorized operations above. If they are not, it raises an assertion error.
 assert np.allclose(portfolio_metrics(weights[0], mu, cov),
                    (returns[0], vols[0], sharpes[0]))
 
