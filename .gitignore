@@ -1,0 +1,15 @@
+# Datos generados
+data/
+
+# Configuración del editor
+.vscode/
+
+# Caché de Python
+__pycache__/
+
+# Entornos virtuales
+.venv/
+opt_carteras_markowitz/
+
+# Secretos
+.env
