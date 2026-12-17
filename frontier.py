@@ -10,7 +10,7 @@ from portfolio import RISK_FREE, directory, load_estimates, portfolio_metrics
 
 
 N_POINTS = 60  # Points used to draw the frontier
-VOLATILITY = 1
+VOL_INDEX = 1
 
 
 mu, cov = load_estimates()
@@ -44,7 +44,7 @@ def return_and_vol(w):
     return w @ mu.values, np.sqrt(w @ cov.values @ w)
 
 def volatility(w):
-    return return_and_vol(w)[VOLATILITY] 
+    return return_and_vol(w)[VOL_INDEX] 
 
 def negative_sharpe(w):
     ret, vol = return_and_vol(w)
@@ -64,7 +64,7 @@ for target in targets:
 
 
 
-optimal = pd.DataFrame({"max_sharpe": max_sharpe, "min_vol": min_vol}, index=mu.index) # Paris optimal weights indexed by ticker
+optimal = pd.DataFrame({"max_sharpe": max_sharpe, "min_vol": min_vol}, index=mu.index) # Pairs optimal weights indexed by ticker
 optimal.to_csv(directory / "optimal_weights.csv")
 
 

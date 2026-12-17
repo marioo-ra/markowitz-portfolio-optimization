@@ -18,7 +18,7 @@ train = pd.read_csv(directory / 'train.csv', index_col=0, parse_dates=True)
 # Transform train table into a daily percentage returns
 returns = train.pct_change().dropna() # R_t = \frac{P_t - P_{t-1}}{P_{t-1}}
 
-# Annualed estimates
+# Annualized estimates
 mu = returns.mean() * TRADING_DAYS                              # Annualized expected return 
 cov = returns.cov() * TRADING_DAYS                              # Annualized covariances matrix
 vol = pd.Series(np.sqrt(np.diag(cov)), index=cov.columns)       # Annualized volatility, standard deviation
